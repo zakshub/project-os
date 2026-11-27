@@ -8,6 +8,7 @@
 | Folder | Purpose (Plain English) |
 | :--- | :--- |
 | **[github/](./github/README.md)** | Ready-to-use GitHub Issue Forms (`Epic`, `Feature`, `User Story`, `Task`, `Bug`) and Pull Request template. |
+| **[workflows/](./workflows/README.md)** | Tested starter GitHub Actions CI workflows for Python, Node.js/TypeScript, Go, and Static websites / documentation. |
 | **[docs/](./docs/README.md)** | Copy-ready Markdown templates for `README`, Product Brief, PRD, Architecture, Roadmap, Status Report, Development Guide, Security Policy, ADR, and Risk Register. |
 
 ## Important Rule: Right-Size Your Templates

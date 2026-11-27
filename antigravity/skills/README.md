@@ -14,4 +14,15 @@
 | **`project-os-status-report`** | [project-os-status-report/SKILL.md](./project-os-status-report/SKILL.md) | Producing honest, plain-English weekly, milestone, or phase status reports and syncing portfolio state. |
 
 ## How Future Sessions Discover These Skills
-Register this folder in `~/.gemini/config/skills.json` (or `.agents/skills.json` inside a workspace) pointing to the local clone's `antigravity/skills` directory so Antigravity loads them automatically on demand. (Full integration and end-to-end activation verification happen in **Phase 4**.)
+- **Inside `zakshub/project-os` (Workspace Discovery):** Automatically enabled via [`.agents/skills.json`](../../.agents/skills.json), which registers `antigravity/skills`.
+- **Across ALL Repositories (Global Discovery):** Register the local path to `antigravity/skills` inside `~/.gemini/config/skills.json` so every Antigravity session on this machine automatically discovers all 5 Project OS skills on demand without copying them into every repository:
+
+```json
+{
+  "entries": [
+    {
+      "path": "/root/.gemini/antigravity-cli/scratch/project-os/antigravity/skills"
+    }
+  ]
+}
+```

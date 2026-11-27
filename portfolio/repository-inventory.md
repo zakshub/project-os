@@ -106,7 +106,7 @@ No project boards, no unsolicited templates:
 
 ## 8. Existing GitHub Projects Boards Register
 
-| Board # | Board Name | Visibility | Role | Rule |
+| Board # | Board Name | Visibility | Role | Status / Rule |
 | :---: | :--- | :--- | :--- | :--- |
-| **#1** | `@zakshub's untitled project` | Private | Associated with `zakshub/sibexp` | **Leave untouched** (never rename or delete) |
-| **#2** | **Zakshub Portfolio** *(reused from empty Project #2)* | Private | Central Portfolio Board covering all active projects | Configured in Phase 3 with 11 fields, 7 statuses, and 5 views |
+| **#1** | `@zakshub's untitled project` | Private | Associated with `zakshub/sibexp` | **Untouched** (never rename or delete) |
+| **#2** | **[Zakshub Portfolio](https://github.com/users/zakshub/projects/2)** | Private | Central Portfolio Board covering all active projects | **Configured & Verified (Phase 3):** 11 fields, 7 statuses, 5 views (Web UI grouping/sorting completed by Zak) |
