@@ -17,9 +17,10 @@ Project
 ```
 
 ### Critical Rules
-1. **A `Bug` is a separate Work Type:** Never hide a broken behavior inside a `Feature` or `Task`. Always open a `Bug` issue using `05-bug.yml` so bugs appear in the **Bugs and Risks** board view.
+1. **A `Bug` is a separate Work Type with a required Portfolio `Risk` value:** Never hide a broken behavior inside a `Feature` or `Task`. Always open a `Bug` issue using `05-bug.yml` and set its Portfolio `Risk` field (`P3-Low → Low`, `P2-Medium → Medium`, `P1-High → High`, `P0-Critical → Critical`) so it appears automatically in the **Bugs and Risks** view.
 2. **A `Release` is NOT an `Epic`:** `v1.0.0` is a **Release** (a milestone of shipped software tracked in the `Release` field and GitHub Releases). `EPIC: Voice Cloning Reference Pipeline` is an **Epic**.
-3. **Right-size the hierarchy:** Small repositories do not need all 6 layers for a tiny 20-minute fix—a standalone `Task` or `Bug` issue is completely fine! Use the full hierarchy for substantial multi-milestone products.
+3. **Right-size the hierarchy & estimates:** Use the standard T-shirt sizes (`XS`, `S`, `M`, `L`, `XL` — consider splitting `XL` stories). Small repositories do not need all 6 layers for a tiny 20-minute fix—a standalone `Task` or `Bug` issue is completely fine!
+4. **Update each repository's own roadmap/status docs:** At `Done`, update that repo's established roadmap/status records (`docs/ROADMAP.md`, `docs/ACCEPTANCE_CHECKLIST.md`, `PROJECT_STATUS.md`, or `PROJECT_TRACKER.md`) rather than creating duplicate status files.
 
 ---
 

@@ -17,12 +17,18 @@
 2. **Add or carefully update `AGENTS.md`:**
    - If `AGENTS.md` (or `GEMINI.md` / `ANTIGRAVITY.md`) already exists, **preserve all existing project-specific rules** and append a concise Project OS reference section linking to `zakshub/project-os`.
    - If missing, create `AGENTS.md` from [antigravity/AGENTS-template.md](../antigravity/AGENTS-template.md) tailored to this repo's real folders, stack, and test commands.
-3. **Link to `zakshub/project-os` in `README.md`:**
-   - Review the existing `README.md` first. Add a short "Project Operating System" link section without erasing existing content.
-4. **Fill critical documentation gaps only:**
-   - Only add missing docs that genuinely match the repo's size/tier (e.g., `docs/DEVELOPMENT.md`, `docs/PROJECT_STATUS.md`, or `docs/SECURITY.md`). Do not duplicate docs that already exist under different names (like `PROJECT_TRACKER.md` or `STATUS.md`).
-5. **Add tailored GitHub Issue & Pull Request templates:**
-   - Copy relevant forms from [templates/github/](../templates/github/README.md) into `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md`.
+3. **Link to Project OS in `README.md` (with public vs. private awareness):**
+   - Review the existing `README.md` first. Add a concise "Project Operating System" / contributor section without erasing existing content.
+   - **Private repos:** Link directly to `zakshub/project-os` and `Zakshub Portfolio`.
+   - **Public repos:** Explain that maintainers use the private `zakshub/project-os` governance repo and `Zakshub Portfolio`, while public contributors only need the public docs, `AGENTS.md`, and `.github/` templates inside this repository (avoid exposing dead private links as mandatory contributor steps).
+4. **Use each repository's own roadmap and status documents:**
+   - Do **not** duplicate docs that already exist under different names (such as `docs/ROADMAP.md`, `docs/ACCEPTANCE_CHECKLIST.md`, `PROJECT_TRACKER.md`, or `STATUS.md`). Update the repo's existing canonical status/roadmap files instead.
+   - Only add missing docs that genuinely match the repo's size/tier (e.g., `docs/DEVELOPMENT.md`, `docs/PROJECT_STATUS.md`, or `docs/SECURITY.md`).
+5. **Add tailored GitHub Issue & Pull Request templates (public vs. private selection):**
+   - Copy canonical forms from [templates/github/](../templates/github/README.md) into `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md`.
+   - **Public repos:** Replace `config.yml` contact links with public links inside the repository (`SECURITY.md` or `docs/PRIVACY_SECURITY.md` + `README.md`), and keep the public non-disclosure security warning in `05-bug.yml`.
+   - **Private repos:** Use the default `config.yml` linking to `zakshub/project-os`.
+   - Confirm `05-bug.yml` includes the **Portfolio Risk** mapping (`P3→Low`, `P2→Medium`, `P1→High`, `P0→Critical`) so linked bugs automatically appear in **Bugs and Risks**.
    - Skip software bug/PR forms for pure non-software creative repos (like `multarc`).
    - If templates already exist, review and harmonize rather than blindly overwriting.
 6. **Add or verify GitHub Actions CI (only where code & runnable tests/builds exist):**
