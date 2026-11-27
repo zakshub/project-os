@@ -9,9 +9,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
-    name: Validate templates, skills, and links
+    name: Validate templates, workflows, skills, and links
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,3 +31,38 @@ jobs:
 
       - name: Run Project OS integrity validation
         run: python3 scripts/validate_repo.py
+
+  test-starter-workflows:
+    name: Test starter workflow (${{ matrix.target }})
+    needs: validate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ["python", "node-ts", "go", "static-docs"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        if: matrix.target == 'node-ts' || matrix.target == 'static-docs'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Go
+        if: matrix.target == 'go'
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Install PyYAML for workflow parser
+        run: python -m pip install --quiet pyyaml
+
+      - name: Execute starter workflow end-to-end test
+        run: python3 scripts/test_starter_workflows.py --target "${{ matrix.target }}"

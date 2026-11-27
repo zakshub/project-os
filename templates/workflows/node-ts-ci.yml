@@ -1,0 +1,79 @@
+# Starter GitHub Actions CI workflow for Node.js & TypeScript repositories.
+# Copy to `.github/workflows/ci.yml` in an active Node.js / TypeScript repository.
+name: Node and TypeScript CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Check, test, and build (Node.js / TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm (if pnpm-lock.yaml exists)
+        if: hashFiles('pnpm-lock.yaml') != ''
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          elif [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f package.json ]; then
+            npm install
+          fi
+
+      - name: Run lint (if defined)
+        run: |
+          if node -e 'const p=require("./package.json"); process.exit(p.scripts && p.scripts.lint ? 0 : 1)'; then
+            if [ -f pnpm-lock.yaml ]; then pnpm run lint; else npm run lint; fi
+          else
+            echo "No lint script defined in package.json; skipping."
+          fi
+
+      - name: Run TypeScript typecheck (if configured)
+        run: |
+          if node -e 'const p=require("./package.json"); process.exit(p.scripts && p.scripts.typecheck ? 0 : 1)'; then
+            if [ -f pnpm-lock.yaml ]; then pnpm run typecheck; else npm run typecheck; fi
+          elif [ -f tsconfig.json ] && [ -x ./node_modules/.bin/tsc ]; then
+            ./node_modules/.bin/tsc --noEmit
+          else
+            echo "No TypeScript typecheck configured; skipping."
+          fi
+
+      - name: Run automated tests (if defined)
+        run: |
+          if node -e 'const p=require("./package.json"); const t=(p.scripts||{}).test||""; process.exit(t && !t.includes("no test specified") ? 0 : 1)'; then
+            if [ -f pnpm-lock.yaml ]; then pnpm test; else npm test; fi
+          else
+            echo "No test script defined in package.json; skipping."
+          fi
+
+      - name: Run production build (if defined)
+        run: |
+          if node -e 'const p=require("./package.json"); process.exit(p.scripts && p.scripts.build ? 0 : 1)'; then
+            if [ -f pnpm-lock.yaml ]; then pnpm run build; else npm run build; fi
+          else
+            echo "No build script defined in package.json; skipping."
+          fi
